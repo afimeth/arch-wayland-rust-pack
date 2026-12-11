@@ -1,0 +1,16 @@
+[package]
+name = "wayland-desk-gpui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "120Hz Pure-Rust GTK4/Cairo GPUI Wayland Desktop, Coding Pack Manager & Wandesk/Safety360 Bridge"
+
+[[bin]]
+name = "wayland-desk"
+path = "src/main.rs"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+ureq.workspace = true
+libc.workspace = true

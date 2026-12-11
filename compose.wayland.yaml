@@ -1,0 +1,50 @@
+name: arch-wayland-rust-desk
+
+services:
+  wayland-desk:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: arch-wayland-rust-desk:latest
+    container_name: arch-wayland-rust-desk
+    network_mode: host
+    ipc: host
+    user: "1000:1000"
+    environment:
+      - HOME=/home/user
+      - USER=user
+      - XDG_RUNTIME_DIR=/run/user/1000
+      - WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-wayland-0}
+      - DISPLAY=${DISPLAY:-:0}
+      - GDK_BACKEND=wayland,x11
+      - QT_QPA_PLATFORM=wayland;xcb
+      - DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+      - WANDESK_PORT=9600
+      - WANDESK_HOME=/home/user/.local/opt/wandesk
+      - WANDESK_WORKSPACE=/home/user/.local/share/wandesk-ps4
+    devices:
+      - /dev/dri:/dev/dri
+    volumes:
+      - /run/user/1000:/run/user/1000
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - /home/user/.local/opt/wandesk:/home/user/.local/opt/wandesk:ro
+      - /home/user/.local/share/wandesk-ps4:/home/user/.local/share/wandesk-ps4:rw
+      - /home/user/Pictures:/home/user/Pictures:rw
+      - /home/user/Videos:/home/user/Videos:rw
+    restart: unless-stopped
+
+  wandesk-kernel:
+    image: arch-wayland-rust-desk:latest
+    container_name: wandesk-kernel-rust
+    command: ["/usr/local/bin/wandesk-kernel"]
+    network_mode: host
+    user: "1000:1000"
+    environment:
+      - HOME=/home/user
+      - WANDESK_PORT=9600
+      - WANDESK_HOME=/home/user/.local/opt/wandesk
+      - WANDESK_WORKSPACE=/home/user/.local/share/wandesk-ps4
+    volumes:
+      - /home/user/.local/opt/wandesk:/home/user/.local/opt/wandesk:ro
+      - /home/user/.local/share/wandesk-ps4:/home/user/.local/share/wandesk-ps4:rw
+    restart: unless-stopped

@@ -1,0 +1,14 @@
+[package]
+name = "learnboard"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Compiles lecture transcripts + slide OCR into an offline library and interactive learning boards (pure Rust)"
+
+[[bin]]
+name = "learnboard"
+path = "src/main.rs"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true

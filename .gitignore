@@ -1,0 +1,52 @@
+# secrets
+token
+*.token
+*.key
+*.pem
+*.pw
+*.keystore
+adb_keys
+*.keys
+credentials*
+.env*
+!.env.example
+cookies*
+*.sqlite
+*.sqlite3
+*.db
+node.token
+# state/logs
+state/
+logs/
+*.log
+receipts*.jsonl
+# build/deps
+target/
+build/
+dist/
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.apk
+*.dex
+*.so
+*.o
+*.class
+# artefacts
+*.zip
+*.img
+*.bin
+*.gguf
+*.tar*
+*.7z
+# backups
+*.bak
+*.bak[0-9]*
+*.broken
+backup-*/
+pre-*/
+# browser profiles
+profile*/
+firefox*/

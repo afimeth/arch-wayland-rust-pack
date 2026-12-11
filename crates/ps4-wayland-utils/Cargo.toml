@@ -1,0 +1,19 @@
+[package]
+name = "ps4-wayland-utils"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pure-Rust multi-call replacement for PS4/New4/FFIO/Wandesk Wayland desktop utilities"
+
+[[bin]]
+name = "ps4-wayland-pack"
+path = "src/main.rs"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+base64.workspace = true
+uuid.workspace = true
+libc.workspace = true
+ureq.workspace = true
